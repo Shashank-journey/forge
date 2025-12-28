@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+
+  <meta charset="UTF-8">
+  <title>FocusForge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <h1>FocusForge</h1>
+    <p class="tagline">Build focus. Build discipline.</p>
+
+    <!-- TIMER -->
+    <div id="timer">25:00</div>
+
+    <div class="controls">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+      <button onclick="toggleMode()">Dark / Light</button>
+    </div>
+    <button onclick="toggleParentView()">Parent View</button>
+
+<div id="parentView" style="display:none;" class="section">
+  <h3>Parent Overview</h3>
+  <p>Sessions Today: <span id="pDone"></span></p>
+  <p>Daily Goal: <span id="pGoal"></span></p>
+  <p>Total Sessions: <span id="pTotal"></span></p>
+  <p><strong>Reflection:</strong></p>
+  <p id="pReflection" style="font-size:13px;"></p>
+</div>
+
+
+    <!-- SESSION SETTINGS -->
+    <div class="section">
+      <h3>Session Settings</h3>
+      <input type="number" id="sessionInput" placeholder="Minutes (25)">
+      <button onclick="setSession()">Set Session</button>
+    </div>
+
+    <!-- DAILY GOAL -->
+    <div class="section">
+      <h3>Daily Goal</h3>
+      <p><span id="done">0</span> / <span id="goal">3</span> sessions</p>
+      <input type="number" id="goalInput" placeholder="Set goal">
+      <button onclick="setGoal()">Update Goal</button>
+    </div>
+
+    <!-- BLOCKER -->
+    <div class="section">
+      <h3>Blocked Apps</h3>
+      <input type="text" id="blockInput" placeholder="Instagram">
+      <button onclick="addBlock()">Add</button>
+      <ul id="blockList"></ul>
+    </div>
+
+    <!-- MOTIVATION -->
+    <div class="section">
+      <p id="quote"></p>
+      <button onclick="nextQuote()">Next Quote</button>
+    </div>
+
+    <!-- ACHIEVEMENT -->
+    <div id="achievement"></div>
+
+    <div class="section">
+        <h3>Daily Reflection</h3>
+        <textarea id="reflection" rows="2" placeholder="What did you focus on today?"></textarea>
+        <button onclick="saveReflection()">Save Reflection</button>
+      </div>
+      
+    <!-- EXPORT -->
+    <button class="export" onclick="exportData()">Export Progress</button>
+
+  </div>
+
+  <footer>
+    <p>Developed by <strong>Shashank</strong></p>
+    <p>© 2025 FocusForge</p>
+  </footer>
+  <div class="section">
+    <h3>About FocusForge</h3>
+    <p style="font-size:13px; color:#9ca3af;">
+      FocusForge is a personal productivity tool designed to help
+      build discipline, consistency, and focus through structured
+      work sessions.
+      <br><br>
+      Built as a self-learning project.
+    </p>
+  </div>
+  
+
+  <script src="script.js"></script>
+</body>
+</html>
